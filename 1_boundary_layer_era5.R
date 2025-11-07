@@ -2,16 +2,16 @@
 ##install.packages("ecmwfr")
 library("ecmwfr")
 library("ncdf4")
-wf_set_key(user = "18c92666-9495-4638-8f2d-648cfec860e3", 
-           key = "fec77c5e-3e7d-40d9-a253-8e388cb88757")
+wf_set_key(user = "your ID", 
+           key = "your key")
 wf_get_key()
 
-Sys.setenv(CDSKEY = "fec77c5e-3e7d-40d9-a253-8e388cb88757")
-Sys.setenv(CDSUID = "18c92666-9495-4638-8f2d-648cfec860e3")
+Sys.setenv(CDSKEY = "your ID")
+Sys.setenv(CDSUID = "your key")
 # Coordinates for UNL Eastern Nebraska Research, Extension and Education Center (ENREEC), Mead, NE
 # Latitude: 41.164° N, Longitude: 96.470° W
-mead_lat <- 41.145
-mead_lon <- -96.462
+mead_lat <- 41.145   # replace with your site latitude
+mead_lon <- -96.462  # replace with your site longitude
 # Define area around Mead site (small bounding box)
 # Format: North, West, South, East
 mead_area <- c(mead_lat + 0.1, mead_lon - 0.1, mead_lat - 0.1, mead_lon + 0.1)
@@ -131,4 +131,5 @@ saveRDS(object = ltar_pblh,
         file   = here("footprint", "era5_pblh", "ltar_pblh.rds"))
 ltar_pblh <- readRDS(file   = here("footprint", "era5_pblh", "ltar_pblh.rds"))
 ######
+
 
